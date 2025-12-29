@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote generator</title>
+    <link rel="stylesheet" href="Quote_web_css.css">
+</head>
+<body>
+    <div id="my_div">
+        <h1 id="my_h1">Quote by: </h1>
+        <p id="p_author"></p>
+        <p id="p_quotes"></p>
+        <button id="my_button">Generate</button>
+    </div>
+</body>
+<script>
+    const generate_quote_b = document.getElementById("my_button")
+    const p_quotes = document.getElementById("p_quotes")
+    const p_author = document.getElementById("p_author")
+    function get_data(){
+        fetch("http://127.0.0.1:5000")
+        .then(response => response.json())
+        .then(data => {
+            p_quotes.textContent = data.q
+            p_author.textContent = data.a
+        })
+    }
+    generate_quote_b.onclick = get_data;
+    
+</script>
+</html>
